@@ -338,3 +338,13 @@ body{margin:0}
   #jg-editorial .about-layout { grid-template-columns:1fr; }
   #jg-editorial .about-layout img { max-width:360px; }
 }
+
+#jg-editorial .gallery-rail--unnumbered {
+  grid-template-rows: 1fr;
+  align-items: center;
+}
+#jg-editorial .artwork-gallery .gallery-select { z-index: 1; }
+#jg-editorial .artwork-gallery [data-expanded] .gallery-select { pointer-events: none; }
+@media (min-width: 681px) {
+  #jg-editorial .gallery-frame .gallery-rail--unnumbered { width: clamp(34px, 4vw, 55px); }
+}

@@ -57,7 +57,8 @@ for (const [galleryIndex, gallery] of [...document.querySelectorAll('[data-galle
       caption.id ||= `gallery-${galleryIndex}-caption-${panelIndex}`;
       trigger.setAttribute('aria-controls', caption.id);
     }
-    media.append(trigger);
+    if (gallery.classList.contains('artwork-gallery')) media.prepend(trigger);
+    else media.append(trigger);
     trigger.addEventListener('click', () => select(panel));
     trigger.addEventListener('focus', () => {
       if (trigger.matches(':focus-visible')) select(panel);
