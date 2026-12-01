@@ -348,3 +348,71 @@ body{margin:0}
 @media (min-width: 681px) {
   #jg-editorial .gallery-frame .gallery-rail--unnumbered { width: clamp(34px, 4vw, 55px); }
 }
+
+#jg-editorial .school-project + .school-project {
+  margin-top: clamp(24px, 4vw, 52px);
+}
+#jg-editorial .school-project .gallery-rail > p {
+  font-size: clamp(16px, 1.65vw, 22px);
+}
+#jg-editorial .school-project .gallery-frame {
+  --gallery-height: clamp(320px,40vw,520px);
+}
+#jg-editorial .school-project .artwork-gallery:not(.gallery-ready) {
+  grid-template-columns: minmax(0,1fr);
+}
+#jg-editorial .school-project .artwork-gallery > figure {
+  display: grid;
+  grid-template: minmax(0,1fr) / minmax(0,1fr);
+  height: var(--gallery-height);
+  margin: 0;
+  min-width: 0;
+  overflow: hidden;
+}
+#jg-editorial .school-project .artwork-gallery > figure[data-expanded],
+#jg-editorial .school-project .artwork-gallery:not(.gallery-ready) > figure {
+  grid-template-columns: minmax(0, 7fr) minmax(0, 3fr);
+}
+#jg-editorial .school-project .gallery-media { height: 100%; }
+#jg-editorial .school-project .artwork-gallery:not(.gallery-ready) :is(img,video) {
+  height: 100%;
+  max-height: none;
+  aspect-ratio: auto;
+  object-fit: contain;
+  background: var(--media);
+}
+#jg-editorial .school-project .school-panel-copy {
+  min-width: 0;
+  min-height: 0;
+  padding: clamp(12px, 2vw, 26px);
+  overflow: auto;
+  overflow-wrap: anywhere;
+}
+#jg-editorial .school-panel-copy:focus-visible {
+  outline: 2px solid var(--blue);
+  outline-offset: -2px;
+}
+#jg-editorial .school-panel-copy h4 { margin: 0 0 10px; }
+#jg-editorial .school-panel-copy p + h4 { margin-top: 12px; }
+#jg-editorial .school-panel-copy p + p { margin-top: 8px; }
+#jg-editorial .school-project-category { color: var(--secondary); }
+@media (max-width: 680px) {
+  #jg-editorial .school-project .gallery-frame { --gallery-height: clamp(285px,70vw,390px); }
+  #jg-editorial .school-project .gallery-ready > figure:not([data-expanded]) { height: 48px; }
+  #jg-editorial .school-project .gallery-ready > figure[data-expanded],
+  #jg-editorial .school-project .artwork-gallery:not(.gallery-ready) > figure {
+    grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
+  }
+  #jg-editorial .school-project .gallery-ready .gallery-media { height: 100%; }
+  #jg-editorial .school-project .school-panel-copy { font-size: .875rem; }
+}
+
+@media (min-width: 681px) {
+  #jg-editorial .school-project .gallery-ready { gap: 0; }
+  #jg-editorial .school-project .gallery-ready > figure + figure { margin-inline-start: -6px; }
+  #jg-editorial .school-project .gallery-ready > figure[data-expanded] {
+    position: relative;
+    z-index: 1;
+    flex-grow: 18;
+  }
+}
