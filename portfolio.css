@@ -424,3 +424,18 @@ body{margin:0}
   border: 0;
   pointer-events: none;
 }
+
+/* Give the expanded calendar PDF the full panel width. */
+#jg-editorial .school-project .artwork-gallery > figure[data-expanded]:has(.gallery-pdf),
+#jg-editorial .school-project .artwork-gallery:not(.gallery-ready) > figure:has(.gallery-pdf) {
+  grid-template: minmax(0,1fr) auto / minmax(0,1fr);
+}
+#jg-editorial .school-project figure:has(.gallery-pdf) .school-panel-copy h4 {
+  margin: 0;
+}
+@media (min-width: 681px) {
+  #jg-editorial .school-project .artwork-gallery > figure[data-expanded]:has(.gallery-pdf),
+  #jg-editorial .school-project .artwork-gallery:not(.gallery-ready) > figure:has(.gallery-pdf) {
+    height: clamp(360px, 52vw, 660px);
+  }
+}
