@@ -39,7 +39,7 @@ for (const [galleryIndex, gallery] of [...document.querySelectorAll('[data-galle
   for (const [panelIndex, panel] of panels.entries()) {
     const caption = panel.querySelector('figcaption');
     const video = panel.querySelector('video');
-    const asset = video || panel.querySelector('img');
+    const asset = video || panel.querySelector('img, .gallery-pdf');
     const title = caption?.querySelector('h4,strong')?.textContent.trim()
       || caption?.textContent.trim() || asset.alt;
 
